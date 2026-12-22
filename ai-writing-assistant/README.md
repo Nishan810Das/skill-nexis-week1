@@ -54,6 +54,11 @@ Social posts are also checked against the length limit of the platform (280 char
 - If the model is busy (error 503), the app waits and retries, then tries the next model in its list. If a model name is not found, it also moves to the next one. The model can be set with the `GEMINI_MODEL` environment variable.
 - Other errors, such as a bad key or a rate limit, are shown as they are.
 
+## AI Writing Assistant
+- `ai-writing-assistant/` has a Python app that uses the Gemini API to write blog posts, emails, code explanations and social media posts, with temperature control and output formatting.
+- `ai-writing-assistant/README.md` explains how to run it and `ai-writing-assistant/sample_outputs.md` has the results.
+
+
 ## What I noticed in the sample outputs
 
 The assistant followed all four templates and all three formats, and the JSON output was valid. Temperature had only a small effect on the short social post: the precise (0.2) and creative (1.2) versions had the same length and hashtags, and differed mainly in a couple of sentences. The model also added details I never gave it, such as "Day 50" in the Python post and "messy datasets" in the AI project post, so generated text needs to be read and checked before it is used. The results also change from run to run, so the sample outputs are one example and not a fixed result.
